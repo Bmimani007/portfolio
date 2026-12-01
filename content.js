@@ -132,7 +132,7 @@ window.CONTENT = {
       cover: "assets/Projects/process_optimisation/cover.webp",
       pdf: "assets/Projects/process_optimisation/deck.pdf",
       brief: [
-      { heading: "90% time reduction", text: "" },
+      { heading: "90% time reduction", text: "For the West Bengal Garment Manufacturers & Dealers Association's Garment Buyers & Sellers Meet, I built the company directory by replacing hand typing with an automated workflow. Each participating company sent a handwritten form listing its name, contact persons, phone numbers, email, address, brands and activity, and the designer used to type every detail into the design template, which took two to three days and left room for typos and slow corrections. I scanned the forms, used Claude's OCR to extract the handwritten details into an Excel sheet with one row per company, and then linked that sheet to a single CorelDRAW entry template through Print Merge feature, so one merge run generated the design for every company. The work dropped from roughly two to three days to about two hours, the entries stayed consistent because they all came from one template, and any correction was made once in the sheet and regenerated without retyping." },
     ],
     },
     {
