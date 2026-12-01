@@ -124,6 +124,18 @@ window.CONTENT = {
     ],
     },
     {
+      id: "process optimisation",
+      category: "SKPPL",
+      title: "Process optimisation",
+      org: "SKPPL",
+      result: "",
+      cover: "assets/Projects/process_optimisation/cover.webp",
+      pdf: "assets/Projects/process_optimisation/deck.pdf",
+      brief: [
+      { heading: "90% time reduction", text: "" },
+    ],
+    },
+    {
       id: "printing cost calculator",
       category: "SKPPL",
       title: "The Press Estimator",
