@@ -460,7 +460,7 @@
   }
   function bookCard(bk, withReview) {
     const cover = has(bk.cover)
-      ? `<img src="${esc(bk.cover)}" alt="" loading="lazy">`
+      ? `<img src="${esc(bk.cover)}" alt="${esc('Cover of ' + String(bk.title || 'a book').replace(/[\[\]]/g, '').trim())}" loading="lazy">`
       : `<span class="bk-blank">${esc((bk.title || "?").replace(/[\[\]]/g, "").trim().charAt(0) || "?")}</span>`;
     const fav = bk.favourite ? `<span class="mono bk-fav">★ All-time favourite</span>` : "";
     const rev = withReview && bk.review

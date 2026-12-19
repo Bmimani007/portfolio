@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "bharatmimani.vercel.app"
+        }
+      ],
+      "destination": "https://bharatmimani.live/:path",
+      "statusCode": 301
+    }
+  ]
+}
