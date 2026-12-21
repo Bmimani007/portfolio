@@ -325,6 +325,7 @@
     ];
     layer.style.opacity = "";
     overlay = { layer, anims, v };
+    setMini(true);
     allDone(anims).then(() => { busy = false; const fbtn = layer.querySelector("button"); fbtn && fbtn.focus({ preventScroll: true }); });
   }
   function closeOverlay() {
@@ -333,6 +334,7 @@
     const { layer, anims, v } = overlay;
     overlay = null;
     anims.forEach((x) => x.reverse());
+    setMini(false);
     allDone(anims).then(() => {
       layer.hidden = true;
       anims.forEach((x) => x.cancel());
@@ -512,6 +514,19 @@
     player.hidden = true;
   }
   $("#plClose").addEventListener("click", closeSong);
+  /* while a close-up is open, shrink the player to a small icon so it never covers the close button */
+  function setMini(on) {
+    document.body.classList.toggle("overlay-open", on);
+    player.classList.remove("peek");
+    if (on) { player.tabIndex = 0; player.setAttribute("aria-label", "Music playing. Show player"); }
+    else { player.removeAttribute("tabindex"); player.removeAttribute("aria-label"); }
+  }
+  function peek(e) {
+    if (!document.body.classList.contains("overlay-open") || e.target.closest("#plClose")) return;
+    player.classList.toggle("peek");
+  }
+  player.addEventListener("click", peek);
+  player.addEventListener("keydown", (e) => { if (e.target === player && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); peek(e); } });
 
   /* ---------- toast ---------- */
   let toastT;

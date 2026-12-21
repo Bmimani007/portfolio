@@ -270,7 +270,7 @@ em{font-style:normal}
 .fv-quote p::before{content:"“";display:block;font:400 76px/.6 var(--f-display);color:var(--red);margin-bottom:10px}
 .pgap{display:block;height:.7em}
 .fv-quote cite{display:block;margin-top:18px;font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--amber)}
-.fv-close{position:absolute;top:calc(var(--bar) + 4px);right:16px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;border:1px solid rgba(241,235,225,.25);border-radius:999px;padding:8px 14px;background:rgba(13,12,12,.6)}
+.fv-close{position:absolute;top:calc(var(--bar) + 4px);left:16px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;border:1px solid rgba(241,235,225,.25);border-radius:999px;padding:8px 14px;background:rgba(13,12,12,.6)}
 .fv-close:hover{background:var(--red);border-color:var(--red)}
 
 /* ---------- song player ---------- */
@@ -284,6 +284,14 @@ em{font-style:normal}
 .pl-title:empty{display:none}
 .pl-frame{grid-area:frame;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
 .pl-frame iframe{width:100%;height:100%;border:0;display:block}
+/* while a close-up (photo, laptop) is open, the player shrinks to a small music icon in the bottom-right corner.
+   The video stays loaded (just tiny and invisible) so the song keeps playing. Tap the icon to show the full player again. */
+body.overlay-open .player{top:auto;bottom:max(16px,env(safe-area-inset-bottom));right:16px;cursor:pointer}
+body.overlay-open .player:not(.peek){width:46px;height:46px;padding:0;display:block;border-radius:50%;background:var(--red);border-color:var(--red)}
+body.overlay-open .player:not(.peek)::before{content:"\266A";position:absolute;inset:0;display:grid;place-items:center;font-size:20px;color:var(--cream);animation:plbeat 1.2s ease-in-out infinite}
+body.overlay-open .player:not(.peek) .pl-head,body.overlay-open .player:not(.peek) .pl-title{display:none}
+body.overlay-open .player:not(.peek) .pl-frame{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@keyframes plbeat{50%{transform:scale(1.15)}}
 
 /* ---------- small screens ---------- */
 @media (max-width:640px){
@@ -321,7 +329,7 @@ em{font-style:normal}
   .player{width:300px;grid-template-columns:128px minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
-  .m-dot::before,.m-dot::after,.spark,.swipe,.clk .colon{animation:none!important}
+  .m-dot::before,.m-dot::after,.spark,.swipe,.clk .colon,.player::before{animation:none!important}
 }
 
 /* laptop: Skills tab */
